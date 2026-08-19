@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LogistSales — Комерційна пропозиція</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#0F172E;
+    --navy-800:#16213D;
+    --navy-700:#1E2C4E;
+    --blue-600:#2E5AAC;
+    --blue-500:#3E6FC4;
+    --orange:#F2A23B;
+    --orange-dark:#DB8A22;
+    --bg:#F5F7FB;
+    --white:#FFFFFF;
+    --ink:#161B29;
+    --grey-600:#5B6472;
+    --grey-300:#DDE3EE;
+    --line:#E4E9F2;
+    --radius:16px;
+    --shadow:0 20px 44px -20px rgba(15,23,46,.18);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Manrope',system-ui,sans-serif;
+    color:var(--navy-900);
+    margin:0;
+    line-height:1.15;
+  }
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  .container{max-width:1120px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Manrope',sans-serif;font-weight:700;font-size:12.5px;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--orange-dark);
+  }
+  .eyebrow::before{content:"";width:18px;height:2px;background:var(--orange);display:inline-block;border-radius:2px;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(15,23,46,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1120px;margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-logo{height:30px;width:auto;display:block;filter:brightness(0) invert(1);}
+  .nav-links{display:flex;gap:30px;font-size:14.5px;color:#C6CEE0;font-weight:500;}
+  .nav-links a:hover{color:#fff;}
+  .nav-cta{
+    background:var(--orange);color:var(--navy-900);font-weight:700;font-size:14px;
+    padding:10px 20px;border-radius:999px;font-family:'Manrope',sans-serif;
+    box-shadow:0 8px 20px -8px rgba(242,162,59,.7);
+  }
+  @media(max-width:760px){.nav-links{display:none;}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:radial-gradient(1100px 520px at 15% -10%,#233766 0%,var(--navy-900) 55%),var(--navy-900);
+    padding:96px 0 120px;color:#fff;
+  }
+  .hero-route{position:absolute;inset:0;pointer-events:none;opacity:.5;}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;}
+  @media(max-width:900px){.hero-inner{grid-template-columns:1fr;}}
+  .hero h1{font-size:44px;font-weight:800;letter-spacing:-.01em;margin-top:16px;color:#fff;}
+  .hero h1 span{color:var(--orange);}
+  .hero-sub{margin-top:20px;font-size:17px;color:#B7C1DA;max-width:520px;}
+  .hero-ctas{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:'Manrope',sans-serif;font-weight:700;font-size:14.5px;
+    padding:14px 26px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;
+    transition:transform .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--orange);color:var(--navy-900);box-shadow:0 14px 30px -12px rgba(242,162,59,.65);}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.28);color:#fff;}
+  .hero-stats{display:flex;gap:36px;margin-top:52px;flex-wrap:wrap;}
+  .hero-stat b{display:block;font-family:'Manrope',sans-serif;font-size:26px;font-weight:800;color:#fff;}
+  .hero-stat span{font-size:13px;color:#8E9BBB;}
+
+  .hero-card{
+    background:linear-gradient(155deg,#1B2A4E,#101A34);
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:22px;padding:26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);
+  }
+  .hero-card-row{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px dashed rgba(255,255,255,.12);}
+  .hero-card-row:last-child{border-bottom:none;}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--orange);flex-shrink:0;}
+  .hero-card-row div p:first-child{font-size:13.5px;color:#fff;font-weight:600;}
+  .hero-card-row div p:last-child{font-size:12px;color:#8E9BBB;margin-top:2px;}
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:88px 0;}
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-head h2{font-size:32px;font-weight:800;margin-top:14px;letter-spacing:-.01em;}
+  .section-head p{margin-top:14px;color:var(--grey-600);font-size:16px;}
+
+  /* ---------- PAIN ---------- */
+  .pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  @media(max-width:760px){.pain-grid{grid-template-columns:1fr;}}
+  .pain-card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;display:flex;gap:16px;align-items:flex-start;
+  }
+  .pain-icon{width:42px;height:42px;border-radius:11px;background:#FFF1DE;color:var(--orange-dark);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .pain-card h4{font-size:15.5px;font-weight:700;}
+  .pain-card p{margin-top:6px;font-size:14.5px;color:var(--grey-600);}
+
+  /* ---------- SOLUTION / FEATURES ---------- */
+  .solution{background:var(--white);}
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  @media(max-width:900px){.feat-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.feat-grid{grid-template-columns:1fr;}}
+  .feat-card{
+    border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg);
+  }
+  .feat-num{
+    font-family:'Manrope',sans-serif;font-weight:800;font-size:12.5px;color:var(--blue-600);
+    background:#E8EEFB;padding:3px 9px;border-radius:999px;display:inline-block;
+  }
+  .feat-card h4{margin-top:12px;font-size:15px;font-weight:700;}
+  .feat-card p{margin-top:6px;font-size:13.8px;color:var(--grey-600);}
+
+  /* ---------- DATABASE COMPARE ---------- */
+  .db-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+  @media(max-width:760px){.db-wrap{grid-template-columns:1fr;}}
+  .db-col{background:var(--white);padding:32px 28px;}
+  .db-col.alt{background:var(--navy-800);color:#fff;}
+  .db-col h3{font-size:19px;font-weight:800;}
+  .db-col.alt h3{color:#fff;}
+  .db-list{margin-top:18px;display:flex;flex-direction:column;gap:12px;}
+  .db-item{display:flex;gap:10px;font-size:14px;align-items:flex-start;}
+  .db-col:not(.alt) .db-item{color:var(--ink);}
+  .db-col.alt .db-item{color:#CBD4EA;}
+  .check{width:18px;height:18px;border-radius:50%;background:var(--orange);color:#161B29;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;margin-top:1px;}
+  .db-col.alt .check{background:var(--orange);}
+
+  /* ---------- AUDIENCE ---------- */
+  .aud-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:760px){.aud-grid{grid-template-columns:1fr;}}
+  .aud-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:28px;}
+  .aud-card .tag{font-family:'Manrope',sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--blue-600);}
+  .aud-card h3{margin-top:10px;font-size:20px;font-weight:800;}
+  .aud-list{margin-top:16px;display:flex;flex-direction:column;gap:11px;}
+  .aud-item{display:flex;gap:10px;font-size:14.5px;color:var(--ink);}
+  .aud-item .check{background:#E8EEFB;color:var(--blue-600);}
+
+  /* ---------- PRICING ---------- */
+  .pricing{background:linear-gradient(180deg,#0F172E 0%,#141F3B 100%);color:#fff;}
+  .pricing .section-head h2{color:#fff;}
+  .pricing .section-head p{color:#9AA6C4;}
+  .pricing .eyebrow{color:var(--orange);}
+  .price-grid{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:22px;align-items:stretch;}
+  @media(max-width:900px){.price-grid{grid-template-columns:1fr;}}
+  .price-card{
+    background:#182645;border:1px solid rgba(255,255,255,.09);border-radius:20px;
+    padding:30px 26px;display:flex;flex-direction:column;position:relative;
+  }
+  .price-card.featured{
+    background:linear-gradient(165deg,#22335F,#101A34);
+    border:1.5px solid var(--orange);
+    transform:translateY(-14px);
+    box-shadow:0 30px 60px -18px rgba(242,162,59,.35);
+  }
+  @media(max-width:900px){.price-card.featured{transform:none;}}
+  .badge-best{
+    position:absolute;top:-14px;left:26px;background:var(--orange);color:var(--navy-900);
+    font-family:'Manrope',sans-serif;font-weight:800;font-size:11.5px;letter-spacing:.04em;
+    text-transform:uppercase;padding:6px 14px;border-radius:999px;
+  }
+  .plan-name{font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:#B7C1DA;}
+  .price-card.featured .plan-name{color:#FFD9A6;}
+  .plan-price{margin-top:12px;display:flex;align-items:baseline;gap:8px;}
+  .plan-price b{font-family:'Manrope',sans-serif;font-size:38px;font-weight:800;color:#fff;}
+  .plan-price span{font-size:13px;color:#8E9BBB;}
+  .plan-period{font-size:12.5px;color:#7C88A8;margin-top:4px;}
+  .plan-daily{
+    margin-top:14px;font-size:12.5px;color:var(--orange);font-weight:600;
+    background:rgba(242,162,59,.1);border:1px solid rgba(242,162,59,.28);
+    padding:7px 12px;border-radius:9px;display:inline-block;
+  }
+  .price-card:not(.featured) .plan-daily{color:#9AA6C4;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);}
+  .plan-list{margin-top:20px;display:flex;flex-direction:column;gap:11px;flex-grow:1;}
+  .plan-item{display:flex;gap:9px;font-size:13.6px;color:#C6CEE0;}
+  .plan-item .check{width:16px;height:16px;font-size:10px;background:rgba(255,255,255,.12);color:#fff;margin-top:2px;}
+  .price-card.featured .plan-item .check{background:var(--orange);color:var(--navy-900);}
+  .plan-item.muted{color:#5E6A88;}
+  .plan-item.muted .check{background:transparent;border:1px solid #3B4666;color:transparent;}
+  .plan-btn{
+    margin-top:24px;text-align:center;padding:13px;border-radius:999px;
+    font-family:'Manrope',sans-serif;font-weight:700;font-size:14px;
+    background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.14);
+  }
+  .price-card.featured .plan-btn{background:var(--orange);color:var(--navy-900);border:none;}
+  .save-note{
+    margin-top:52px;text-align:center;font-size:13.5px;color:#8E9BBB;
+  }
+  .save-note b{color:#fff;}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:var(--white);
+  }
+  .cta-box{
+    background:linear-gradient(120deg,var(--orange) 0%,var(--orange-dark) 100%);
+    border-radius:24px;padding:56px 48px;text-align:center;color:#1D1404;
+    position:relative;overflow:hidden;
+  }
+  .cta-box h2{font-size:30px;font-weight:800;color:#1D1404;}
+  .cta-box p{margin-top:12px;color:#4A3A12;font-size:15.5px;max-width:520px;margin-left:auto;margin-right:auto;}
+  .cta-box .btn{margin-top:26px;}
+  .cta-box .btn-primary{background:var(--navy-900);color:#fff;box-shadow:0 14px 30px -12px rgba(15,23,46,.5);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--navy-900);color:#8E9BBB;padding:44px 0;font-size:13.5px;}
+  .foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .foot-links{display:flex;gap:22px;}
+  .foot-links a:hover{color:#fff;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <img class="brand-logo" src="https://logistsales.com/images/logistsales/logo.svg" alt="LogistSales">
+    </div>
+    <nav class="nav-links">
+      <a href="#problem">Проблема</a>
+      <a href="#solution">Рішення</a>
+      <a href="#database">База перевізників</a>
+      <a href="#pricing">Тарифи</a>
+    </nav>
+    <a class="nav-cta" href="#pricing">Обрати тариф</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <span class="eyebrow" style="color:var(--orange);">Для вантажовідправників</span>
+      <h1>Довіряйте вантаж <span>перевіреному</span><br>перевізнику, а не обіцянкам</h1>
+      <p class="hero-sub">LogistSales — це база перевізників, де кожен профіль підтверджений документами: ліцензія, страхування, автопарк і перевірка ТЗ у базі МВС. Жодних сумнівів перед відправкою.</p>
+      <div class="hero-ctas">
+        <a href="#pricing" class="btn btn-primary">Отримати доступ до бази →</a>
+        <a href="https://logistsales.com" class="btn btn-ghost">Перейти на сайт</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>База</b><span>перевізників із перевіреними документами</span></div>
+        <div class="hero-stat"><b>МВС</b><span>перевірка ТЗ перед угодою</span></div>
+        <div class="hero-stat"><b>₴49<span style="font-size:12px;">/день</span></b><span>річний тариф Бізнес</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-row">
+        <span class="dot"></span>
+        <div><p>Перевізник знайдений за фільтром</p><p>Рефрижератор 20т · напрямок Київ → Гданськ</p></div>
+      </div>
+      <div class="hero-card-row">
+        <span class="dot" style="background:var(--blue-500);"></span>
+        <div><p>Ліцензія на перевезення</p><p>Скан документа перевірено у профілі</p></div>
+      </div>
+      <div class="hero-card-row">
+        <span class="dot"></span>
+        <div><p>Транспортний засіб перевірено</p><p>База МВС · порушень не виявлено</p></div>
+      </div>
+      <div class="hero-card-row">
+        <span class="dot" style="background:var(--blue-500);"></span>
+        <div><p>Страхування підтверджено</p><p>Можна передавати вантаж без ризику</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Знайома ситуація</span>
+      <h2>Головний страх — обрати не того перевізника</h2>
+      <p>Без перевірених даних кожен новий перевізник — це ризик для вантажу, строків і репутації вашої компанії.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">⚠</div>
+        <div><h4>Немає гарантій надійності</h4><p>Перевізник обіцяє, але немає способу перевірити ліцензію чи страхування заздалегідь.</p></div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🚛</div>
+        <div><h4>Ризик зриву строків</h4><p>Невідомо, чи є у перевізника вільний транспорт потрібного типу саме зараз.</p></div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">❓</div>
+        <div><h4>Прихована історія</h4><p>Незрозуміло, з якими вантажовідправниками перевізник вже працював і наскільки успішно.</p></div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">⏱</div>
+        <div><h4>Втрачений час на дзвінки</h4><p>Години йдуть на обдзвін і перевірку компаній замість фактичної відправки вантажу.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="solution" class="solution">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Рішення</span>
+      <h2>Кожен перевізник у базі — вже перевірений</h2>
+      <p>LogistSales поєднує CRM+ERP з живою базою перевізників, де кожен профіль підтверджено документами, а не обіцянками.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card"><span class="feat-num">Ліцензія</span><h4>Перевезення вантажів</h4><p>Скан ліцензії на перевезення додається до кожного профілю перевізника.</p></div>
+      <div class="feat-card"><span class="feat-num">Страхування</span><h4>Підтверджена наявність</h4><p>Бачите одразу, чи застрахований перевізник, ще до першого контакту.</p></div>
+      <div class="feat-card"><span class="feat-num">МВС</span><h4>Перевірка ТЗ</h4><p>Транспортний засіб перевіряється у базі МВС ще до укладання угоди.</p></div>
+      <div class="feat-card"><span class="feat-num">Автопарк</span><h4>Кількість і обладнання</h4><p>Власний транспорт компанії — тип і кількість завжди у профілі.</p></div>
+      <div class="feat-card"><span class="feat-num">Географія</span><h4>Локальні й міжнародні</h4><p>Фільтруйте перевізників за напрямком і видом перевезення: авто, море, авіа.</p></div>
+      <div class="feat-card"><span class="feat-num">Історія</span><h4>З ким вже працює</h4><p>Бачите, з якими вантажовідправниками перевізник вже співпрацював.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="database">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Головна перевага</span>
+      <h2>База перевізників, яку не потрібно збирати роками</h2>
+      <p>Профіль кожного перевізника містить деталі, необхідні для впевненого старту співпраці. База постійно оновлюється користувачами й представниками платформи — дані завжди актуальні.</p>
+    </div>
+    <div class="db-wrap">
+      <div class="db-col">
+        <h3>Документи та надійність</h3>
+        <div class="db-list">
+          <div class="db-item"><span class="check">✓</span>Контакти співробітників компанії</div>
+          <div class="db-item"><span class="check">✓</span>Скани документів і ліцензія на перевезення</div>
+          <div class="db-item"><span class="check">✓</span>Наявність страхування</div>
+          <div class="db-item"><span class="check">✓</span>Перевірка транспортного засобу в базі МВС</div>
+        </div>
+      </div>
+      <div class="db-col alt">
+        <h3>Можливості перевезення</h3>
+        <div class="db-list">
+          <div class="db-item"><span class="check">✓</span>Сервіси: авто, море, авіа, склад, митниця</div>
+          <div class="db-item"><span class="check">✓</span>Географія перевезень: локальні, міжнародні</div>
+          <div class="db-item"><span class="check">✓</span>Власний автопарк, кількість і обладнання</div>
+          <div class="db-item"><span class="check">✓</span>Перелік вантажовідправників, з якими вже працює</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Різниця відчутна одразу</span>
+      <h2>Без сумнівів при виборі перевізника</h2>
+    </div>
+    <div class="aud-grid">
+      <div class="aud-card" style="border-color:#F3D3D0;background:#FFF9F8;">
+        <span class="tag" style="color:#B23A34;">Без перевіреної бази</span>
+        <h3>Ризик на кожному кроці</h3>
+        <div class="aud-list">
+          <div class="aud-item"><span class="check" style="background:#FBEAE9;color:#B23A34;">✗</span>Перевізник без підтвердженої ліцензії</div>
+          <div class="aud-item"><span class="check" style="background:#FBEAE9;color:#B23A34;">✗</span>Немає підтвердження страхування вантажу</div>
+          <div class="aud-item"><span class="check" style="background:#FBEAE9;color:#B23A34;">✗</span>Невідома репутація й історія співпраці</div>
+          <div class="aud-item"><span class="check" style="background:#FBEAE9;color:#B23A34;">✗</span>Години на дзвінки й перевірку компаній</div>
+        </div>
+      </div>
+      <div class="aud-card" style="border-color:#F2A23B;background:#FFFBF3;">
+        <span class="tag">З базою перевізників LogistSales</span>
+        <h3>Впевненість перед кожною угодою</h3>
+        <div class="aud-list">
+          <div class="aud-item"><span class="check">✓</span>Ліцензія перевірена ще до першого контакту</div>
+          <div class="aud-item"><span class="check">✓</span>Страхування видно одразу в профілі</div>
+          <div class="aud-item"><span class="check">✓</span>Видно історію співпраці з іншими клієнтами</div>
+          <div class="aud-item"><span class="check">✓</span>ТЗ перевірено у базі МВС за хвилини</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Тарифні плани</span>
+      <h2>Річний план Бізнес — необмежений доступ до бази перевізників</h2>
+      <p>Порівняйте вартість дня доступу: тариф Бізнес коштує лише ₴49/день проти ₴167/день на Преміумі — це на 70% дешевше при повному безлімітному доступі до бази перевізників.</p>
+    </div>
+
+    <div class="price-grid">
+      <div class="price-card featured">
+        <span class="badge-best">Найвигідніше · Річний</span>
+        <span class="plan-name">Тариф Бізнес</span>
+        <div class="plan-price"><b>₴18 000</b><span>/ 365 днів</span></div>
+        <div class="plan-period">≈ ₴1 500 на місяць</div>
+        <div class="plan-daily">Лише ₴49 / день — економія 70% проти Преміум</div>
+        <div class="plan-list">
+          <div class="plan-item"><span class="check">✓</span>Безлімітний доступ до бази перевізників</div>
+          <div class="plan-item"><span class="check">✓</span>Повний функціонал сервісу без обмежень по кількості співробітників</div>
+          <div class="plan-item"><span class="check">✓</span>Інтеграція з LogistPro / Logiboard / LardiTrans</div>
+          <div class="plan-item"><span class="check">✓</span>Зручна CRM-система: база, нотатки, угоди</div>
+          <div class="plan-item"><span class="check">✓</span>Додавання власних партнерів до сервісу</div>
+          <div class="plan-item"><span class="check">✓</span>Перевірка ТЗ у базі МВС</div>
+          <div class="plan-item"><span class="check">✓</span>Фіксована ціна на 12 місяців — без щомісячних платежів</div>
+        </div>
+        <a href="#" class="plan-btn">Сформувати рахунок</a>
+      </div>
+
+      <div class="price-card">
+        <span class="plan-name">Тариф Преміум</span>
+        <div class="plan-price"><b>₴5 000</b><span>/ 30 днів</span></div>
+        <div class="plan-period">щомісячна оплата</div>
+        <div class="plan-daily">₴167 / день</div>
+        <div class="plan-list">
+          <div class="plan-item"><span class="check">✓</span>100 профайлів на вибір з бази перевізників</div>
+          <div class="plan-item"><span class="check">✓</span>Повний функціонал без обмежень по співробітниках</div>
+          <div class="plan-item"><span class="check">✓</span>Інтеграція з LogistPro / Logiboard / LardiTrans</div>
+          <div class="plan-item"><span class="check">✓</span>Зручна CRM-система</div>
+          <div class="plan-item"><span class="check">✓</span>Перевірка ТЗ у базі МВС</div>
+          <div class="plan-item muted"><span class="check">–</span>Без фіксації ціни — оплата щомісяця</div>
+        </div>
+        <a href="#" class="plan-btn">Сформувати рахунок</a>
+      </div>
+
+      <div class="price-card">
+        <span class="plan-name">Тариф Базовий</span>
+        <div class="plan-price"><b>₴0</b><span>безкоштовно</span></div>
+        <div class="plan-period">без обмеження за часом</div>
+        <div class="plan-daily">Старт без ризику</div>
+        <div class="plan-list">
+          <div class="plan-item muted"><span class="check">–</span>Без доступу до бази перевізників</div>
+          <div class="plan-item"><span class="check">✓</span>Повний функціонал сервісу для 1 співробітника</div>
+          <div class="plan-item"><span class="check">✓</span>Додавання власних партнерів до сервісу</div>
+        </div>
+        <a href="#" class="plan-btn">Замовити консультацію</a>
+      </div>
+    </div>
+
+    <p class="save-note">Компанії, що переходять із щомісячного Преміуму на річний <b>Бізнес</b>, фіксують ціну на 12 місяців і економлять до <b>₴42 000</b> на рік при постійному використанні.</p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Перестаньте ризикувати вантажем</h2>
+      <p>Оформіть річний тариф Бізнес і отримайте безлімітний доступ до перевіреної бази перевізників — без сумнівів при виборі партнера.</p>
+      <a href="https://view.sctp.com.ua/registration" class="btn btn-primary">Отримати доступ до бази →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot-inner">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <img src="https://logistsales.com/images/logistsales/logo.svg" alt="LogistSales" style="height:22px;width:auto;filter:brightness(0) invert(1);opacity:.75;">
+      <span>© LogistSales — CRM+ERP для вантажних перевезень</span>
+    </div>
+    <div class="foot-links">
+      <a href="https://logistsales.com">logistsales.com</a>
+      <a href="https://view.sctp.com.ua">view.sctp.com.ua</a>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>
