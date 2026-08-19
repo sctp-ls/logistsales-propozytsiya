@@ -231,9 +231,6 @@
   .foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
   .foot-links{display:flex;gap:22px;}
   .foot-links a:hover{color:#fff;}
-
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
-  .reveal.in{opacity:1;transform:none;}
 </style>
 </head>
 <body>
@@ -292,27 +289,27 @@
 
 <section id="problem">
   <div class="container">
-    <div class="section-head reveal">
+    <div class="section-head">
       <span class="eyebrow">Знайома ситуація</span>
-      <h2>Продажі гальмує не ринок, а хаос у процесах</h2>
-      <p>Кожен відділ логістичних продажів щодня втрачає години й угоди через одні й ті самі проблеми.</p>
+      <h2>Головний страх — обрати не того перевізника</h2>
+      <p>Без перевірених даних кожен новий перевізник — це ризик для вантажу, строків і репутації вашої компанії.</p>
     </div>
     <div class="pain-grid">
-      <div class="pain-card reveal">
+      <div class="pain-card">
+        <div class="pain-icon">⚠</div>
+        <div><h4>Немає гарантій надійності</h4><p>Перевізник обіцяє, але немає способу перевірити ліцензію чи страхування заздалегідь.</p></div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🚛</div>
+        <div><h4>Ризик зриву строків</h4><p>Невідомо, чи є у перевізника вільний транспорт потрібного типу саме зараз.</p></div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">❓</div>
+        <div><h4>Прихована історія</h4><p>Незрозуміло, з якими вантажовідправниками перевізник вже працював і наскільки успішно.</p></div>
+      </div>
+      <div class="pain-card">
         <div class="pain-icon">⏱</div>
-        <div><h4>Години на холодний пошук</h4><p>Менеджери шукають вантажовідправників замість того, щоб закривати угоди.</p></div>
-      </div>
-      <div class="pain-card reveal">
-        <div class="pain-icon">🗂</div>
-        <div><h4>Контакти розкидані всюди</h4><p>Клієнти й перевізники — у чатах, таблицях і блокнотах різних менеджерів.</p></div>
-      </div>
-      <div class="pain-card reveal">
-        <div class="pain-icon">📉</div>
-        <div><h4>Угоди губляться між етапами</h4><p>Складно відстежити, на якому кроці перебуває угода і хто за неї відповідає.</p></div>
-      </div>
-      <div class="pain-card reveal">
-        <div class="pain-icon">🧭</div>
-        <div><h4>Довгий вхід нових співробітників</h4><p>Уся база знань — у голові досвідчених колег, а не в системі.</p></div>
+        <div><h4>Втрачений час на дзвінки</h4><p>Години йдуть на обдзвін і перевірку компаній замість фактичної відправки вантажу.</p></div>
       </div>
     </div>
   </div>
@@ -320,54 +317,46 @@
 
 <section id="solution" class="solution">
   <div class="container">
-    <div class="section-head reveal">
+    <div class="section-head">
       <span class="eyebrow">Рішення</span>
-      <h2>Одна система замість пʼяти інструментів</h2>
-      <p>LogistSales поєднує спеціалізовану CRM+ERP систему для вантажних перевезень із готовою базою потенційних клієнтів і перевізників.</p>
+      <h2>Кожен перевізник у базі — вже перевірений</h2>
+      <p>LogistSales поєднує CRM+ERP з живою базою перевізників, де кожен профіль підтверджено документами, а не обіцянками.</p>
     </div>
     <div class="feat-grid">
-      <div class="feat-card reveal"><span class="feat-num">База</span><h4>Перевірені клієнти й перевізники</h4><p>Зручний доступ до перевіреної бази для розширення клієнтської бази без холодного пошуку.</p></div>
-      <div class="feat-card reveal"><span class="feat-num">CRM</span><h4>Власна база клієнтів</h4><p>Додавайте своїх клієнтів у систему для централізованого контролю.</p></div>
-      <div class="feat-card reveal"><span class="feat-num">Нотатки</span><h4>Картки з історією</h4><p>Коментарі й нотатки в картках клієнтів завжди під рукою.</p></div>
-      <div class="feat-card reveal"><span class="feat-num">ERP</span><h4>Замовлення та рейси</h4><p>Управління замовленнями клієнтів і автомобілями перевізників по рейсам.</p></div>
-      <div class="feat-card reveal"><span class="feat-num">Воронка</span><h4>Власна воронка продажів</h4><p>Контролюйте й оптимізуйте кожен етап процесу продажів.</p></div>
-      <div class="feat-card reveal"><span class="feat-num">Команда</span><h4>Спільна робота</h4><p>Відстежуйте заявки колег і призначайте відповідальних за обробку.</p></div>
+      <div class="feat-card"><span class="feat-num">Ліцензія</span><h4>Перевезення вантажів</h4><p>Скан ліцензії на перевезення додається до кожного профілю перевізника.</p></div>
+      <div class="feat-card"><span class="feat-num">Страхування</span><h4>Підтверджена наявність</h4><p>Бачите одразу, чи застрахований перевізник, ще до першого контакту.</p></div>
+      <div class="feat-card"><span class="feat-num">МВС</span><h4>Перевірка ТЗ</h4><p>Транспортний засіб перевіряється у базі МВС ще до укладання угоди.</p></div>
+      <div class="feat-card"><span class="feat-num">Автопарк</span><h4>Кількість і обладнання</h4><p>Власний транспорт компанії — тип і кількість завжди у профілі.</p></div>
+      <div class="feat-card"><span class="feat-num">Географія</span><h4>Локальні й міжнародні</h4><p>Фільтруйте перевізників за напрямком і видом перевезення: авто, море, авіа.</p></div>
+      <div class="feat-card"><span class="feat-num">Історія</span><h4>З ким вже працює</h4><p>Бачите, з якими вантажовідправниками перевізник вже співпрацював.</p></div>
     </div>
   </div>
 </section>
 
 <section id="database">
   <div class="container">
-    <div class="section-head reveal">
+    <div class="section-head">
       <span class="eyebrow">Головна перевага</span>
-      <h2>Готова база, яку не потрібно збирати роками</h2>
-      <p>Профілі вантажовідправників і перевізників містять деталі, необхідні для впевненого старту співпраці. Бази постійно оновлюються користувачами й представниками платформи.</p>
+      <h2>База перевізників, яку не потрібно збирати роками</h2>
+      <p>Профіль кожного перевізника містить деталі, необхідні для впевненого старту співпраці. База постійно оновлюється користувачами й представниками платформи — дані завжди актуальні.</p>
     </div>
-    <div class="db-wrap reveal">
+    <div class="db-wrap">
       <div class="db-col">
-        <h3>База вантажовідправників</h3>
-        <div class="db-list">
-          <div class="db-item"><span class="check">✓</span>Контакти профільних співробітників</div>
-          <div class="db-item"><span class="check">✓</span>Скани документів</div>
-          <div class="db-item"><span class="check">✓</span>Фактичні адреси виробництв і складів</div>
-          <div class="db-item"><span class="check">✓</span>Напрямки: локальні, міжнародні (імпорт/експорт)</div>
-          <div class="db-item"><span class="check">✓</span>Види перевезень: авто, залізниця, авіа, море</div>
-          <div class="db-item"><span class="check">✓</span>Вимоги до транспорту й завантаження</div>
-          <div class="db-item"><span class="check">✓</span>Тип продукції та обсяги перевезень</div>
-          <div class="db-item"><span class="check">✓</span>Строки та форма розрахунку</div>
-        </div>
-      </div>
-      <div class="db-col alt">
-        <h3>База транспортних компаній</h3>
+        <h3>Документи та надійність</h3>
         <div class="db-list">
           <div class="db-item"><span class="check">✓</span>Контакти співробітників компанії</div>
           <div class="db-item"><span class="check">✓</span>Скани документів і ліцензія на перевезення</div>
+          <div class="db-item"><span class="check">✓</span>Наявність страхування</div>
+          <div class="db-item"><span class="check">✓</span>Перевірка транспортного засобу в базі МВС</div>
+        </div>
+      </div>
+      <div class="db-col alt">
+        <h3>Можливості перевезення</h3>
+        <div class="db-list">
           <div class="db-item"><span class="check">✓</span>Сервіси: авто, море, авіа, склад, митниця</div>
           <div class="db-item"><span class="check">✓</span>Географія перевезень: локальні, міжнародні</div>
-          <div class="db-item"><span class="check">✓</span>Наявність страхування</div>
           <div class="db-item"><span class="check">✓</span>Власний автопарк, кількість і обладнання</div>
           <div class="db-item"><span class="check">✓</span>Перелік вантажовідправників, з якими вже працює</div>
-          <div class="db-item"><span class="check">✓</span>Перевірка ТЗ у базі МВС</div>
         </div>
       </div>
     </div>
@@ -376,29 +365,29 @@
 
 <section>
   <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Кому це вигідно</span>
-      <h2>Працює для обох сторін ринку перевезень</h2>
+    <div class="section-head">
+      <span class="eyebrow">Різниця відчутна одразу</span>
+      <h2>Без сумнівів при виборі перевізника</h2>
     </div>
     <div class="aud-grid">
-      <div class="aud-card reveal">
-        <span class="tag">Транспортні компанії</span>
-        <h3>Більше замовників без витрат на рекламу</h3>
+      <div class="aud-card" style="border-color:#F3D3D0;background:#FFF9F8;">
+        <span class="tag" style="color:#B23A34;">Без перевіреної бази</span>
+        <h3>Ризик на кожному кроці</h3>
         <div class="aud-list">
-          <div class="aud-item"><span class="check">✓</span>Заповнений профіль компанії залучає нових замовників цілодобово</div>
-          <div class="aud-item"><span class="check">✓</span>Доступ до зростаючої кількості потенційних клієнтів</div>
-          <div class="aud-item"><span class="check">✓</span>Умови співпраці й деталі перевезень ще до першого контакту</div>
-          <div class="aud-item"><span class="check">✓</span>Гнучкий пошук за десятками параметрів</div>
+          <div class="aud-item"><span class="check" style="background:#FBEAE9;color:#B23A34;">✗</span>Перевізник без підтвердженої ліцензії</div>
+          <div class="aud-item"><span class="check" style="background:#FBEAE9;color:#B23A34;">✗</span>Немає підтвердження страхування вантажу</div>
+          <div class="aud-item"><span class="check" style="background:#FBEAE9;color:#B23A34;">✗</span>Невідома репутація й історія співпраці</div>
+          <div class="aud-item"><span class="check" style="background:#FBEAE9;color:#B23A34;">✗</span>Години на дзвінки й перевірку компаній</div>
         </div>
       </div>
-      <div class="aud-card reveal">
-        <span class="tag">Вантажовідправники</span>
-        <h3>Перевізник, якому можна довіряти</h3>
+      <div class="aud-card" style="border-color:#F2A23B;background:#FFFBF3;">
+        <span class="tag">З базою перевізників LogistSales</span>
+        <h3>Впевненість перед кожною угодою</h3>
         <div class="aud-list">
-          <div class="aud-item"><span class="check">✓</span>Швидкий підбір перевізника з потрібним типом транспорту</div>
-          <div class="aud-item"><span class="check">✓</span>Перевірені документи, ліцензії та страхування</div>
-          <div class="aud-item"><span class="check">✓</span>Перевірка транспортного засобу в базі МВС</div>
-          <div class="aud-item"><span class="check">✓</span>Скорочення часу на пошук і узгодження умов</div>
+          <div class="aud-item"><span class="check">✓</span>Ліцензія перевірена ще до першого контакту</div>
+          <div class="aud-item"><span class="check">✓</span>Страхування видно одразу в профілі</div>
+          <div class="aud-item"><span class="check">✓</span>Видно історію співпраці з іншими клієнтами</div>
+          <div class="aud-item"><span class="check">✓</span>ТЗ перевірено у базі МВС за хвилини</div>
         </div>
       </div>
     </div>
@@ -407,21 +396,21 @@
 
 <section id="pricing" class="pricing">
   <div class="container">
-    <div class="section-head reveal">
+    <div class="section-head">
       <span class="eyebrow">Тарифні плани</span>
-      <h2>Річний план Бізнес — найвигідніша ціна за доступ</h2>
-      <p>Порівняйте вартість дня користування: тариф Бізнес коштує лише ₴49/день проти ₴167/день на Преміумі — це на 70% дешевше при повному безлімітному доступі.</p>
+      <h2>Річний план Бізнес — необмежений доступ до бази перевізників</h2>
+      <p>Порівняйте вартість дня доступу: тариф Бізнес коштує лише ₴49/день проти ₴167/день на Преміумі — це на 70% дешевше при повному безлімітному доступі до бази перевізників.</p>
     </div>
 
     <div class="price-grid">
-      <div class="price-card featured reveal">
+      <div class="price-card featured">
         <span class="badge-best">Найвигідніше · Річний</span>
         <span class="plan-name">Тариф Бізнес</span>
         <div class="plan-price"><b>₴18 000</b><span>/ 365 днів</span></div>
         <div class="plan-period">≈ ₴1 500 на місяць</div>
-        <div class="plan-daily">Лише ₴49 / день — economія 70% проти Преміум</div>
+        <div class="plan-daily">Лише ₴49 / день — економія 70% проти Преміум</div>
         <div class="plan-list">
-          <div class="plan-item"><span class="check">✓</span>Безлімітний доступ до бази вантажовідправників та перевізників</div>
+          <div class="plan-item"><span class="check">✓</span>Безлімітний доступ до бази перевізників</div>
           <div class="plan-item"><span class="check">✓</span>Повний функціонал сервісу без обмежень по кількості співробітників</div>
           <div class="plan-item"><span class="check">✓</span>Інтеграція з LogistPro / Logiboard / LardiTrans</div>
           <div class="plan-item"><span class="check">✓</span>Зручна CRM-система: база, нотатки, угоди</div>
@@ -429,16 +418,15 @@
           <div class="plan-item"><span class="check">✓</span>Перевірка ТЗ у базі МВС</div>
           <div class="plan-item"><span class="check">✓</span>Фіксована ціна на 12 місяців — без щомісячних платежів</div>
         </div>
-        <a href="#" class="plan-btn">Сформувати рахунок</a>
+        <a href="https://view.sctp.com.ua/catalog-go/tariff" target="_blank" rel="noopener" class="plan-btn">Сформувати рахунок</a>
       </div>
 
-      <div class="price-card reveal">
+      <div class="price-card">
         <span class="plan-name">Тариф Преміум</span>
         <div class="plan-price"><b>₴5 000</b><span>/ 30 днів</span></div>
         <div class="plan-period">щомісячна оплата</div>
         <div class="plan-daily">₴167 / день</div>
         <div class="plan-list">
-          <div class="plan-item"><span class="check">✓</span>100 профайлів на вибір з бази вантажовідправників</div>
           <div class="plan-item"><span class="check">✓</span>100 профайлів на вибір з бази перевізників</div>
           <div class="plan-item"><span class="check">✓</span>Повний функціонал без обмежень по співробітниках</div>
           <div class="plan-item"><span class="check">✓</span>Інтеграція з LogistPro / Logiboard / LardiTrans</div>
@@ -446,20 +434,20 @@
           <div class="plan-item"><span class="check">✓</span>Перевірка ТЗ у базі МВС</div>
           <div class="plan-item muted"><span class="check">–</span>Без фіксації ціни — оплата щомісяця</div>
         </div>
-        <a href="#" class="plan-btn">Сформувати рахунок</a>
+        <a href="https://view.sctp.com.ua/catalog-go/tariff" target="_blank" rel="noopener" class="plan-btn">Сформувати рахунок</a>
       </div>
 
-      <div class="price-card reveal">
+      <div class="price-card">
         <span class="plan-name">Тариф Базовий</span>
         <div class="plan-price"><b>₴0</b><span>безкоштовно</span></div>
         <div class="plan-period">без обмеження за часом</div>
         <div class="plan-daily">Старт без ризику</div>
         <div class="plan-list">
-          <div class="plan-item muted"><span class="check">–</span>Без доступу до бази вантажовідправників і перевізників</div>
+          <div class="plan-item muted"><span class="check">–</span>Без доступу до бази перевізників</div>
           <div class="plan-item"><span class="check">✓</span>Повний функціонал сервісу для 1 співробітника</div>
           <div class="plan-item"><span class="check">✓</span>Додавання власних партнерів до сервісу</div>
         </div>
-        <a href="#" class="plan-btn">Замовити консультацію</a>
+        <a href="https://view.sctp.com.ua/catalog-go/tariff" target="_blank" rel="noopener" class="plan-btn">Замовити консультацію</a>
       </div>
     </div>
 
@@ -469,10 +457,10 @@
 
 <section class="cta">
   <div class="container">
-    <div class="cta-box reveal">
-      <h2>Заберіть річний тариф Бізнес зараз</h2>
-      <p>Зафіксуйте ціну ₴49/день, поки триває поточний період, і отримайте безлімітний доступ до обох баз на весь рік.</p>
-      <a href="https://view.sctp.com.ua/registration" class="btn btn-primary">Оформити тариф Бізнес →</a>
+    <div class="cta-box">
+      <h2>Перестаньте ризикувати вантажем</h2>
+      <p>Оформіть річний тариф Бізнес і отримайте безлімітний доступ до перевіреної бази перевізників — без сумнівів при виборі партнера.</p>
+      <a href="https://view.sctp.com.ua/registration" class="btn btn-primary">Отримати доступ до бази →</a>
     </div>
   </div>
 </section>
@@ -490,13 +478,6 @@
   </div>
 </footer>
 
-<script>
-  const els = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-  },{threshold:.12});
-  els.forEach(el=>io.observe(el));
-</script>
 
 </body>
 </html>
